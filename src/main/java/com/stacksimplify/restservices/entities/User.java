@@ -2,6 +2,8 @@ package com.stacksimplify.restservices.entities;
 
 import java.util.List;
 
+import org.springframework.hateoas.RepresentationModel;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -15,35 +17,35 @@ import jakarta.validation.constraints.Size;
 @Entity
 // "USER" is a reserved SQL keyword in H2 and many production databases.
 @Table(name = "users")
-public class User {
+public class User extends RepresentationModel<User> {
 
 	@Id
 	@GeneratedValue
 	private Long id;
-	
+
 	@NotEmpty(message = "Username is mandatory field")
-	@Column(name = "USER_NAME",length = 50, nullable = false, unique=true)
+	@Column(name = "USER_NAME", length = 50, nullable = false, unique = true)
 	private String userName;
-	
-	@Size(min = 2 , message = " FirstName should have atleast 2 characters")
-	@Column(name="FIRST_NAME", length = 50, nullable =false)
+
+	@Size(min = 2, message = " FirstName should have atleast 2 characters")
+	@Column(name = "FIRST_NAME", length = 50, nullable = false)
 	private String firstName;
-	
-	@Column(name="LAST_NAME", length = 50, nullable =false)
+
+	@Column(name = "LAST_NAME", length = 50, nullable = false)
 	private String lastName;
-	
-	@Column(name="EMAIL", length = 50, nullable =false)
+
+	@Column(name = "EMAIL", length = 50, nullable = false)
 	private String email;
-	
-	@Column(name="ROLE", length = 50, nullable =false)
+
+	@Column(name = "ROLE", length = 50, nullable = false)
 	private String role;
-	@Column(name = "SSN",length = 50, nullable = false, unique=true)
+	@Column(name = "SSN", length = 50, nullable = false, unique = true)
 	private String ssn;
-	
+
 	@OneToMany(mappedBy = "user")
 	private List<Order> orders;
 
-	//Constructor with no fields
+	// Constructor with no fields
 	public User() {
 		super();
 	}
@@ -59,7 +61,7 @@ public class User {
 		this.role = role;
 		this.ssn = ssn;
 	}
-	
+
 	// Getter and Setters
 
 	public Long getId() {
@@ -83,7 +85,7 @@ public class User {
 	}
 
 	public void setFirstName(String firstName) {
-		this.firstName = firstName ;
+		this.firstName = firstName;
 	}
 
 	public String getLastName() {
@@ -118,7 +120,6 @@ public class User {
 		this.ssn = ssn;
 	}
 
-
 	public List<Order> getOrders() {
 		return orders;
 	}
@@ -132,7 +133,5 @@ public class User {
 		return "User [id=" + id + ", userName=" + userName + ", firstName=" + firstName + ", lastName=" + lastName
 				+ ", email=" + email + ", role=" + role + ", ssn=" + ssn + "]";
 	}
-	
-	
-	
+
 }
