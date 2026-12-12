@@ -3,6 +3,7 @@ package com.stacksimplify.restservices.entities;
 import org.springframework.hateoas.RepresentationModel;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonView;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -17,8 +18,10 @@ public class Order  extends RepresentationModel<Order>{
 	
 	@Id
 	@GeneratedValue
+	@JsonView(Views.Internal.class)
 	private Long orderID;
 	
+	@JsonView(Views.Internal.class)
 	private String orderdesc;
 	
 	@ManyToOne(fetch = FetchType.LAZY)
