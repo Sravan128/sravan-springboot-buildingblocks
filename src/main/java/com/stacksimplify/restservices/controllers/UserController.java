@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.util.UriComponentsBuilder;
@@ -29,8 +30,10 @@ import jakarta.validation.constraints.Min;
 
 
 //Controller
+
 @RestController
 @Validated
+@RequestMapping("/users")
 public class UserController {
 	
 	@Autowired
@@ -38,7 +41,7 @@ public class UserController {
 	
 	//getAllUsers
 	 
-	@GetMapping("/users")
+	@GetMapping
 		public List<User> getAllUsers(){
 			return userService.getAllUsers();
 		}
@@ -47,7 +50,7 @@ public class UserController {
 	// Create USer Method
 	//@RequestBody Annotation
 	//@PostMapping Annotation
-	@PostMapping("/users")
+	@PostMapping
 	public ResponseEntity<Void> createUser(@Valid @RequestBody User user, UriComponentsBuilder builder) {
 		try {
 			 userService.createUser(user);
@@ -60,7 +63,7 @@ public class UserController {
 		
 	}
 	
-	@GetMapping("/users/{id}")
+	@GetMapping("/{id}")
 	public Optional<User>  getUserById(@PathVariable  @Min(1)Long id){
 		
 		try {
@@ -73,7 +76,7 @@ public class UserController {
 	}
 	
 	
-	@PutMapping("/users/{id}")
+	@PutMapping("/{id}")
 	public User updateUserById(@RequestBody User user, @PathVariable Long id) {
 		try {
 			return userService.updateUserById(user, id);
@@ -84,13 +87,13 @@ public class UserController {
 	}
 	
 
-	@DeleteMapping("/users/{id}")
+	@DeleteMapping("/{id}")
 	public void deleteUserbyid(@PathVariable Long id) {
 		 userService.deleteUserById(id);
 	}
 	
 	
-	@GetMapping("/users/byUsername/{userName}")
+	@GetMapping("/byUsername/{userName}")
 	public User getUserByUserName(@PathVariable String userName) throws UserNameNotFoundException {
 		User user= userService.getUserByUserName(userName);
 		if(user == null) {
