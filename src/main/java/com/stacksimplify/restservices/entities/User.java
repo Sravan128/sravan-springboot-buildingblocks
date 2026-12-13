@@ -56,6 +56,9 @@ public class User extends RepresentationModel<User> {
      //@JsonIgnore
 	@JsonView(Views.Internal.class)
 	private String ssn;
+	
+	@Column(name = "Address", length = 50)
+	private String address;
 
 	@OneToMany(mappedBy = "user")
 	@JsonView(Views.Internal.class)
@@ -67,7 +70,17 @@ public class User extends RepresentationModel<User> {
 	}
 
 	// Constructor with fields
-	public User(Long id, String userName, String firstName, String lastName, String email, String role, String ssn) {
+	
+
+	// Getter and Setters
+
+	public Long getId() {
+		return id;
+	}
+
+	public User(Long id, @NotEmpty(message = "Username is mandatory field") String userName,
+			@Size(min = 2, message = " FirstName should have atleast 2 characters") String firstName, String lastName,
+			String email, String role, String ssn, String address, List<Order> orders) {
 		super();
 		this.id = id;
 		this.userName = userName;
@@ -76,12 +89,8 @@ public class User extends RepresentationModel<User> {
 		this.email = email;
 		this.role = role;
 		this.ssn = ssn;
-	}
-
-	// Getter and Setters
-
-	public Long getId() {
-		return id;
+		this.address = address;
+		this.orders = orders;
 	}
 
 	public void setId(Long id) {
@@ -143,11 +152,22 @@ public class User extends RepresentationModel<User> {
 	public void setOrders(List<Order> orders) {
 		this.orders = orders;
 	}
+	
+	
+
+	public String getAddress() {
+		return address;
+	}
+
+	public void setAddress(String address) {
+		this.address = address;
+	}
 
 	@Override
 	public String toString() {
 		return "User [id=" + id + ", userName=" + userName + ", firstName=" + firstName + ", lastName=" + lastName
-				+ ", email=" + email + ", role=" + role + ", ssn=" + ssn + "]";
+				+ ", email=" + email + ", role=" + role + ", ssn=" + ssn + ", address=" + address + ", orders=" + orders
+				+ "]";
 	}
 
 }
