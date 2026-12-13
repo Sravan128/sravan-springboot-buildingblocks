@@ -9,6 +9,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import com.fasterxml.jackson.annotation.JsonView;
 
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -25,43 +26,53 @@ import jakarta.validation.constraints.Size;
 //@JsonIgnoreProperties({"firstName","lastName"})  -- Static Filtering
 
 //@JsonFilter(value = "userFilter")  - MappingJackson Vlue Dynamic Filtering
+@Schema(description = "Model used to create or represent a user")
 public class User extends RepresentationModel<User> {
 
 	@Id
 	@GeneratedValue
 	@JsonView(Views.External.class)
+	@Schema(description = "Unique identifier of the user", example = "101", accessMode = Schema.AccessMode.READ_ONLY)
 	private Long id;
 
 	@NotEmpty(message = "Username is mandatory field")
 	@Column(name = "USER_NAME", length = 50, nullable = false, unique = true)
 	@JsonView(Views.External.class)
+	@Schema(description = "Username of the user", example = "kreddy", requiredMode = Schema.RequiredMode.REQUIRED)
 	private String userName;
 
 	@Size(min = 2, message = " FirstName should have atleast 2 characters")
 	@JsonView(Views.External.class)
 	@Column(name = "FIRST_NAME", length = 50, nullable = false)
+	@Schema(description = "First name of the user", example = "Kalyan", minLength = 2)
 	private String firstName;
 
 	@Column(name = "LAST_NAME", length = 50, nullable = false)
 	@JsonView(Views.External.class)
+	@Schema(description = "Last name of the user", example = "Reddy")
 	private String lastName;
 
 	@Column(name = "EMAIL", length = 50, nullable = false)
+	@Schema(description = "Email address of the user", example = "kreddy@example.com")
 	private String email;
 
 	@Column(name = "ROLE", length = 50, nullable = false)
 	@JsonView(Views.Internal.class)
+	@Schema(description = "Role assigned to the user", example = "admin")
 	private String role;
 	@Column(name = "SSN", length = 50, nullable = false, unique = true)
      //@JsonIgnore
 	@JsonView(Views.Internal.class)
+	@Schema(description = "Social Security Number of the user", example = "SSN1010", requiredMode = Schema.RequiredMode.REQUIRED)
 	private String ssn;
 	
 	@Column(name = "Address", length = 50)
+	@Schema(description = "Address of the user", example = "Hyderabad")
 	private String address;
 
 	@OneToMany(mappedBy = "user")
 	@JsonView(Views.Internal.class)
+	@Schema(description = "Orders placed by the user", accessMode = Schema.AccessMode.READ_ONLY)
 	private List<Order> orders;
 
 	// Constructor with no fields

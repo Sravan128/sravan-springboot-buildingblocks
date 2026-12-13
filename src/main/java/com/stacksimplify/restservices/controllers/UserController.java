@@ -25,6 +25,9 @@ import com.stacksimplify.restservices.exceptions.UserNameNotFoundException;
 import com.stacksimplify.restservices.exceptions.UserNotFoundException;
 import com.stacksimplify.restservices.services.UserService;
 
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.Parameter;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Min;
 
@@ -34,6 +37,7 @@ import jakarta.validation.constraints.Min;
 @RestController
 @Validated
 @RequestMapping("/users")
+@Tag(name = "User Management", description = "REST endpoints for managing users")
 public class UserController {
 	
 	@Autowired
@@ -42,6 +46,7 @@ public class UserController {
 	//getAllUsers
 	 
 	@GetMapping
+	@Operation(summary = "Get all users")
 		public List<User> getAllUsers(){
 			return userService.getAllUsers();
 		}
@@ -51,6 +56,7 @@ public class UserController {
 	//@RequestBody Annotation
 	//@PostMapping Annotation
 	@PostMapping
+	@Operation(summary = "Create a new user")
 	public ResponseEntity<Void> createUser(@Valid @RequestBody User user, UriComponentsBuilder builder) {
 		try {
 			 userService.createUser(user);
@@ -64,7 +70,9 @@ public class UserController {
 	}
 	
 	@GetMapping("/{id}")
-	public Optional<User>  getUserById(@PathVariable  @Min(1)Long id){
+	@Operation(summary = "Get a user by ID")
+	public Optional<User> getUserById(
+			@Parameter(description = "Unique ID of the user", example = "101") @PathVariable @Min(1) Long id) {
 		
 		try {
 			return userService.getUserById(id);
@@ -77,7 +85,9 @@ public class UserController {
 	
 	
 	@PutMapping("/{id}")
-	public User updateUserById(@RequestBody User user, @PathVariable Long id) {
+	@Operation(summary = "Update an existing user")
+	public User updateUserById(@RequestBody User user,
+			@Parameter(description = "Unique ID of the user", example = "101") @PathVariable Long id) {
 		try {
 			return userService.updateUserById(user, id);
 		} catch(UserNotFoundException ex) {
@@ -88,13 +98,17 @@ public class UserController {
 	
 
 	@DeleteMapping("/{id}")
-	public void deleteUserbyid(@PathVariable Long id) {
+	@Operation(summary = "Delete a user by ID")
+	public void deleteUserbyid(
+			@Parameter(description = "Unique ID of the user", example = "101") @PathVariable Long id) {
 		 userService.deleteUserById(id);
 	}
 	
 	
 	@GetMapping("/byUsername/{userName}")
-	public User getUserByUserName(@PathVariable String userName) throws UserNameNotFoundException {
+	@Operation(summary = "Get a user by username")
+	public User getUserByUserName(
+			@Parameter(description = "Username of the user", example = "kreddy") @PathVariable String userName) throws UserNameNotFoundException {
 		User user= userService.getUserByUserName(userName);
 		if(user == null) {
 			throw new UserNameNotFoundException("UserName " + userName+ " Not found in the DB ");
