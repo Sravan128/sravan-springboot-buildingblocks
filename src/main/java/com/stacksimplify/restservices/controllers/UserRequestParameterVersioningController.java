@@ -19,7 +19,7 @@ import com.stacksimplify.restservices.services.UserService;
 import jakarta.validation.constraints.Min;
 
 @RestController
-@RequestMapping("/versioning/uri/users")
+@RequestMapping("/versioning/parms/users")
 public class UserRequestParameterVersioningController {
 	
 	
